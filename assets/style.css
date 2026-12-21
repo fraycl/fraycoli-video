@@ -1,0 +1,1014 @@
+/* il font variabile Unica, lo stesso del portfolio e degli esercizi Totti */
+@font-face {
+  font-family: "Unica Var";
+  src: url("fonts/unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+/* variabili */
+:root {
+  /* bianco, nero e grigi come il portfolio */
+  --color-background: #ffffff;
+  --color-text: #000000;
+  --color-text-soft: #6d6d6d;              /* testo secondario */
+  --color-line: #dddddd;                   /* linee sottili */
+
+  /* il verde della maglietta del personaggio del canale */
+  --color-accent: #3ccf4e;
+  --color-on-accent: #000000;
+
+  /* font */
+  --font-main: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* spazi e movimento */
+  --padding: 32px;
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* tema scuro: se il computer è in modalità scura il sito si inverte */
+html.night {
+  --color-background: #000000;
+  --color-text: #ffffff;
+  --color-text-soft: #8a8a8a;
+  --color-line: #2a2a2a;
+}
+
+/* stili generali */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  transition: background-color 0.6s, color 0.6s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* testo piccolo con i numeri tutti larghi uguali */
+.mono {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* etichette piccole e grigie */
+.label {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+}
+
+
+/* header: resta sempre in alto. Sopra il video è bianco (o nero se il video è chiaro),
+   quando arrivano i video diventa bianco col testo nero */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  color: #ffffff;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 32px var(--padding) 24px;
+}
+
+/* il nome: passandoci sopra Unica diventa più spessa, come nel portfolio */
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: font-weight 0.4s var(--ease);
+}
+
+.logo:hover {
+  font-weight: 900;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-size: 15px;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* lingua: IT / EN */
+.lang {
+  display: flex;
+  gap: 8px;
+  padding-left: 18px;
+  border-left: 1px solid currentColor;
+}
+
+/* le lingue prendono il colore dell'header, un po' più chiare */
+.lang-btn {
+  font-size: 13px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+}
+
+/* la lingua scelta diventa verde */
+.lang-btn.is-active {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+/* quando arrivano i video l'header diventa come la pagina
+   (anche se il video in alto era chiaro; col computer in modalità scura diventa nero con testo bianco) */
+.header.is-solid,
+html.hero-light .header.is-solid {
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border-color: var(--color-line);
+}
+
+/* se il video è chiaro, header e intro diventano neri */
+html.hero-light .header,
+html.hero-light .intro {
+  color: #000000;
+}
+
+
+/* intro: sta sopra il video grande, in basso, col testo bianco */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  height: 100vh;                   /* alto come la finestra */
+  padding: 120px var(--padding) 48px;
+  color: #ffffff;
+}
+
+/* "Video editor." */
+.intro-title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* la frase sotto */
+.intro-sub {
+  margin-top: 4px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.25;
+}
+
+/* la frase e sotto lo stato */
+.intro-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status {
+  position: relative;              /* il fumetto si posiziona rispetto a questo */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* a destra: lo stato */
+.intro-side {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* la mia foto nel "Chi sono": cliccandola si va al canale */
+.photo {
+  display: block;
+  width: min(220px, 100%);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.photo img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.photo:hover img {
+  transform: scale(1.05);
+}
+
+/* a destra nell'intro: scrivimi sopra, scorri giù sotto */
+.intro-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.hero-cta {
+  opacity: 0.8;
+}
+
+.hero-cta:hover {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+/* la call to action grande in fondo */
+.cta {
+  padding: 72px var(--padding);
+  border-top: 1px solid var(--color-line);
+}
+
+.cta-link {
+  display: block;
+  font-size: clamp(28px, 4.2vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: font-weight 0.4s var(--ease);
+}
+
+.cta-link span {
+  display: block;
+}
+
+.cta-green {
+  color: var(--color-accent);
+}
+
+/* passandoci sopra diventa più spessa, come il nome nell'header */
+.cta-link:hover {
+  font-weight: 850;
+}
+
+.cta-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--color-text-soft);
+}
+
+.cta-note a {
+  color: var(--color-text);
+}
+
+.cta-note a:hover {
+  color: var(--color-accent);
+}
+
+/* "scorri giù": la freccia saltella */
+.scroll-hint {
+  flex-shrink: 0;
+  font-size: 14px;
+  animation: hop 1.6s ease-in-out infinite;
+}
+
+.scroll-hint:hover {
+  color: var(--color-accent);
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* il pallino verde che pulsa */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+
+/* video in evidenza */
+.featured {
+  padding: 0 var(--padding) 56px;
+}
+
+.card-big {
+  max-width: 900px;
+}
+
+.card-big h3 {
+  font-size: 18px;
+}
+
+/* il triangolo play al centro */
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding-left: 4px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease);
+}
+
+.card-big:hover .play {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+
+/* filtri */
+.work {
+  padding: 0 var(--padding) 64px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+.filter {
+  color: var(--color-text-soft);
+  transition: color 0.3s;
+}
+
+.filter:hover,
+.filter.is-active {
+  color: var(--color-text);
+}
+
+/* il filtro scelto diventa verde */
+.filter.is-active {
+  color: var(--color-accent);
+}
+
+.divider {
+  width: 1px;
+  height: 12px;
+  background-color: var(--color-line);
+}
+
+
+/* griglia dei video: 3 colonne */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 20px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  align-self: start;             /* i bottoni centrano il contenuto: lo tengo in alto */
+}
+
+.card[hidden] {
+  display: none;
+}
+
+/* la miniatura, sempre 16:9 */
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.card-media img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+/* la durata in basso a destra */
+.time {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 5px;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.card-top h3 {
+  font-size: 15px;
+  font-weight: 600;
+  transition: font-weight 0.4s var(--ease);
+}
+
+/* passando sopra, il titolo diventa più spesso, come nel portfolio */
+.card:hover h3 {
+  font-weight: 850;
+}
+
+.tag {
+  flex-shrink: 0;
+  color: var(--color-text-soft);
+}
+
+
+/* striscia che scorre */
+.marquee {
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* info: foto, chi sono (più larga), programmi, contatti */
+.info {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 32px;
+  padding: 40px var(--padding) 64px;
+}
+
+.info-about p {
+  max-width: 520px;
+}
+
+.info-about p + p {
+  margin-top: 10px;
+}
+
+.links a:hover {
+  color: var(--color-accent);
+}
+
+
+/* footer */
+/* tre parti: a sinistra, al centro (Urbino) e a destra */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  padding: 16px var(--padding);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-soft);
+}
+
+.footer > :last-child {
+  text-align: right;
+}
+
+
+/* il player che si apre sopra la pagina */
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: var(--padding);
+  background-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.player.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.player-box {
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 9;
+}
+
+.player-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.player-close {
+  position: absolute;
+  top: 24px;
+  right: var(--padding);
+  color: #ffffff;
+}
+
+.player-close:hover {
+  color: var(--color-accent);
+}
+
+
+/* shorts: 6 colonne di video verticali */
+.shorts-grid[hidden],
+.grid[hidden] {
+  display: none;
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 32px 16px;
+}
+
+.short .card-media {
+  aspect-ratio: 9 / 16;
+}
+
+.short h3 {
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: font-weight 0.4s var(--ease);
+}
+
+.short:hover h3 {
+  font-weight: 850;
+}
+
+/* il player quando si apre uno short: verticale */
+.player-box.is-vertical {
+  width: auto;
+  height: min(85vh, 900px);
+  aspect-ratio: 9 / 16;
+}
+
+
+/* ---------- il video grande ---------- */
+
+/* fermo dietro la pagina, a tutto schermo */
+.hero {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+/* il video è più grande dello schermo così copre tutto (e nasconde le scritte di YouTube) */
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);     /* 16:9 che riempie sempre lo schermo */
+  height: max(100vh, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.2);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;            /* non si può cliccare */
+}
+
+.hero-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* un velo scuro in basso, così il testo bianco si legge */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 50%);
+}
+
+/* se il video è chiaro il velo è bianco, per il testo nero */
+html.hero-light .hero::after {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 50%);
+}
+
+/* tutto quello che viene dopo ha lo sfondo, così copre il video */
+.page {
+  position: relative;
+  background-color: var(--color-background);
+}
+
+/* ---------- la pila 3D ---------- */
+
+/* la sezione è alta quanto serve per scorrere tutti i video (l'altezza la mette script.js) */
+.work {
+  padding: 0;
+}
+
+/* la scena resta ferma sullo schermo mentre scorri la sezione */
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  perspective: 2400px;
+  perspective-origin: 50% 30%;
+}
+
+.scene.is-dragging {
+  cursor: grabbing;
+}
+
+/* il centro della scena: da qui partono le card */
+.stack {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform-style: preserve-3d;
+  --main-w: min(58vw, 860px);      /* larghezza del video al centro */
+}
+
+/* ogni card è centrata; script.js la sposta a destra o sinistra e la gira */
+.stack .card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--card-w);
+  --card-w: var(--main-w);
+  will-change: transform;
+}
+
+/* gli shorts sono alti quanto i video normali */
+.stack .card.short {
+  --card-w: calc(var(--main-w) * 0.316);
+}
+
+.stack .card[hidden] {
+  display: none;
+}
+
+.stack .card-media {
+  background-color: #e6e6e6;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* nella pila il titolo e la durata non si vedono: stanno in basso a sinistra */
+.stack .card-top,
+.stack .short h3,
+.stack .time {
+  display: none;
+}
+
+/* la card al centro: compare il "play" */
+.stack .card.is-active .card-media::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.stack .card.is-active:hover .card-media::after {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.stack .card:hover h3 {
+  font-weight: inherit;
+}
+
+/* il video al centro: titolo e dettagli */
+.now {
+  position: absolute;
+  left: var(--padding);
+  bottom: 40px;
+  max-width: 420px;
+}
+
+.now-count {
+  color: var(--color-text-soft);
+}
+
+.now-title {
+  margin: 4px 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.now-meta {
+  color: var(--color-text-soft);
+}
+
+.now-title {
+  max-width: 30ch;
+}
+
+.now-hint {
+  margin-top: 16px;
+  color: var(--color-text-soft);
+}
+
+/* i filtri: una colonna a destra, come una legenda */
+.filters {
+  position: absolute;
+  right: var(--padding);
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+/* il numero piccolo accanto al filtro */
+.filter sup {
+  margin-left: 2px;
+  font-size: 9px;
+  color: var(--color-text-soft);
+}
+
+.info {
+  scroll-margin-top: 80px;
+}
+
+
+/* ---------- le cose ironiche ---------- */
+
+/* l'esportazione finta all'apertura */
+.render {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;           /* al centro della pagina */
+  gap: 10px;
+  padding: 0 var(--padding);
+  text-align: center;
+  background-color: var(--color-background);
+  transition: opacity 0.3s;
+}
+
+.render.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* la mia foto nel caricamento: parte sfocata e diventa nitida (script.js) */
+.render-photo {
+  width: clamp(160px, 22vw, 260px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin-bottom: 14px;
+  filter: blur(20px);
+}
+
+.render-bar {
+  width: min(400px, 100%);
+  height: 6px;
+  background-color: var(--color-line);
+}
+
+.render-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+/* la timeline in alto: la testina avanza mentre scorri */
+.timeline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: 4px;
+}
+
+.playhead {
+  width: 0%;
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+/* le righe dell'intro entrano a scatti con un piccolo zoom, come un punch-in */
+.cut {
+  display: inline-block;
+  opacity: 0;
+  animation: cut-in 0.5s steps(1) forwards;
+}
+
+@keyframes cut-in {
+  0% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  40% {
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* sulla card al centro compare il triangolo play: cliccandola parte il video */
+.card-media::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.3s var(--ease), color 0.3s;
+}
+
+.stack .card.is-active:hover .card-media::after {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.stack .card:not(.is-active) .card-media::after {
+  display: none;
+}
+
+/* il flash del taglio */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background-color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash.is-on {
+  animation: flash 0.25s steps(1);
+}
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* il messaggino in basso, come nel portfolio */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 15;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  transform: translate(-50%, 80px);
+  transition: transform 0.4s var(--ease);
+}
+
+.toast.is-open {
+  transform: translate(-50%, 0);
+}
+
+
+/* sul telefono: una colonna e margini più piccoli */
+@media (max-width: 700px) {
+  :root {
+    --padding: 16px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .lang {
+    padding-left: 12px;
+  }
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .intro-side {
+    align-items: flex-start;
+  }
+  .grid,
+  .info {
+    grid-template-columns: 1fr;
+  }
+  .stack {
+    --main-w: 78vw;
+    top: 40%;
+  }
+  .now {
+    bottom: 24px;
+    max-width: 55%;
+  }
+  .filters {
+    bottom: 24px;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+  }
+  .footer > :last-child {
+    text-align: left;
+  }
+}
+
+/* su tablet: 2 colonne */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .shorts-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* chi ha attivato "riduci movimento" non vede animazioni */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
