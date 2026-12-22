@@ -68,907 +68,895 @@
 
 			<!-- VIDEO -->
 			<section id="work" class="work page">
-				<!-- LO ZAPPING: il video al centro è grande, gli altri sono girati ai lati in 3D.
-				     Scorrendo o trascinando si cambia "canale" (con l'effetto neve della TV)
-				     e cliccando quello al centro parte. La posizione di ogni card la calcola script.js -->
-				<div class="scene" id="scene">
-					<div class="stack" id="stack">
-						<!-- VIDEO in ordine dal più recente al più vecchio: un video nuovo va messo qui in cima.
-						     data-date = la data di pubblicazione (serve solo per ricordarsi l'ordine) -->
-						<button class="card" data-category="vlog" data-video="MtN1oXQaUsM" data-date="2026-09-28">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/MtN1oXQaUsM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:46</span>
-							</div>
-							<div class="card-top">
-								<h3>Varsavia - giugno 2026</h3>
-								<span class="mono tag">Vlog</span>
-							</div>
-						</button>
+				<!-- I VIDEO: una griglia di miniature, come nei portfolio dei video editor.
+				     I filtri mostrano solo una categoria; cliccando una miniatura il video si apre grande -->
+				<div class="filters" id="filters">
+					<button class="filter is-active" data-filter="all" data-it="Tutti">All</button>
+					<button class="filter" data-filter="animation" data-it="Animazione">Animation</button>
+					<button class="filter" data-filter="essay">Video essay</button>
+					<button class="filter" data-filter="vlog">Vlog</button>
+					<button class="filter" data-filter="subtitles" data-it="Sottotitoli">Subtitles</button>
+					<button class="filter" data-filter="gaming" data-it="Gaming (archivio storico)">Gaming (the archives)</button>
+					<button class="filter" data-filter="shorts">Shorts</button>
+				</div>
 
-						<button class="card" data-category="animation" data-video="tVa90_mTikE" data-date="2026-01-17">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/tVa90_mTikE/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:49</span>
-							</div>
-							<div class="card-top">
-								<h3>DIMENTICARSI le CUFFIE</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
+				<div class="grid" id="grid">
+					<!-- VIDEO in ordine dal più recente al più vecchio: un video nuovo va messo qui in cima.
+					     data-date = la data di pubblicazione (serve solo per ricordarsi l'ordine) -->
+					<button class="card" data-category="vlog" data-video="MtN1oXQaUsM" data-date="2026-09-28">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/MtN1oXQaUsM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:46</span>
+						</div>
+						<div class="card-top">
+							<h3>Varsavia - giugno 2026</h3>
+							<span class="mono tag">Vlog</span>
+						</div>
+					</button>
 
-						<button class="card" data-category="animation" data-video="_RszATNE2ig" data-date="2025-12-13">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/_RszATNE2ig/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:35</span>
-							</div>
-							<div class="card-top">
-								<h3>DETESTO CUCINARE</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
+					<button class="card" data-category="animation" data-video="tVa90_mTikE" data-date="2026-01-17">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/tVa90_mTikE/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:49</span>
+						</div>
+						<div class="card-top">
+							<h3>DIMENTICARSI le CUFFIE</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
 
-						<button class="card" data-category="animation" data-video="lCyuJ7S_0WY" data-date="2025-08-23">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/lCyuJ7S_0WY/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:16</span>
-							</div>
-							<div class="card-top">
-								<h3>INCREDIBILI avventure vivendo in un PAESE MINUSCOLO</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
+					<button class="card" data-category="animation" data-video="_RszATNE2ig" data-date="2025-12-13">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/_RszATNE2ig/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:35</span>
+						</div>
+						<div class="card-top">
+							<h3>DETESTO CUCINARE</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
 
-						<button class="card" data-category="animation" data-video="KxUiPDN_UdM" data-date="2025-08-09">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/KxUiPDN_UdM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:11</span>
-							</div>
-							<div class="card-top">
-								<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="qCUuH4zLjyA" data-date="2025-08-02">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/qCUuH4zLjyA/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:37</span>
-							</div>
-							<div class="card-top">
-								<h3>la STORIA del mio PRIMO VIDEO</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="FH_udsbrl0g" data-date="2025-07-29">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/FH_udsbrl0g/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">10:28</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di SONY PICTURES ANIMATION</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="CzBg-v3ZCFk" data-date="2025-07-12">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/CzBg-v3ZCFk/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:50</span>
-							</div>
-							<div class="card-top">
-								<h3>SOPRAVVIVERE alla SCUOLA</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="6nVePzQinCQ" data-date="2025-06-23">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/6nVePzQinCQ/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">11:01</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di DRAGON TRAINER</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="x9by4Dwv1p4" data-date="2025-06-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/x9by4Dwv1p4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:09</span>
-							</div>
-							<div class="card-top">
-								<h3>SUONARE in un'ORCHESTRA</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="3RIg8wcJX2c" data-date="2025-05-24">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/3RIg8wcJX2c/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:19</span>
-							</div>
-							<div class="card-top">
-								<h3>Ho preso la PATENTE</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="ART62ERdShI" data-date="2025-04-25">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/ART62ERdShI/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:35</span>
-							</div>
-							<div class="card-top">
-								<h3>essere una PERSONA NOTTURNA</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="vlog" data-video="rvYpzNfSoi4" data-date="2025-04-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/rvYpzNfSoi4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:15</span>
-							</div>
-							<div class="card-top">
-								<h3>ho creato la mia stanza in miniatura</h3>
-								<span class="mono tag">Vlog</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="PdQLUWLquw0" data-date="2025-03-21">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/PdQLUWLquw0/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:16</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di FLOW</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="eOHJYRurmUc" data-date="2025-03-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/eOHJYRurmUc/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:50</span>
-							</div>
-							<div class="card-top">
-								<h3>Le AMMISSIONI UNIVERSITARIE | Frastoryelle</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="DEGHg0CmWHk" data-date="2025-01-31">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/DEGHg0CmWHk/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:14</span>
-							</div>
-							<div class="card-top">
-								<h3>un MESE con IPAD</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="9FjCHHLFrmY" data-date="2025-01-24">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/9FjCHHLFrmY/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:36</span>
-							</div>
-							<div class="card-top">
-								<h3>PERCHÈ dovresti proprio GUARDARE LOOK BACK</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="EVW8mybq6fE" data-date="2025-01-17">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/EVW8mybq6fE/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">12:49</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di ARCANE</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="iSRODFHS_DQ" data-date="2024-12-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/iSRODFHS_DQ/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:40</span>
-							</div>
-							<div class="card-top">
-								<h3>CRESCERE con il proprio PERSONAGGIO</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="Q_0YYyKeIJA" data-date="2024-12-06">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Q_0YYyKeIJA/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:20</span>
-							</div>
-							<div class="card-top">
-								<h3>il PROBLEMA dello SPOTIFY WRAPPED</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="yRiGyNlf71M" data-date="2024-11-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/yRiGyNlf71M/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:21</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE de IL ROBOT SELVAGGIO</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="aH3GU19tQ9Q" data-date="2024-10-04">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/aH3GU19tQ9Q/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:43</span>
-							</div>
-							<div class="card-top">
-								<h3>La mia CASUALE ESPERIENZA su FIVERR</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="JEgT04MyWOA" data-date="2024-09-23">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/JEgT04MyWOA/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">6:40</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di EPIC MICKEY REBRUSHED</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="vlog" data-video="6pfZEcmH33o" data-date="2024-09-02">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/6pfZEcmH33o/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:12</span>
-							</div>
-							<div class="card-top">
-								<h3>DISEGNI casuali sul COMPUTER</h3>
-								<span class="mono tag">Vlog</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="essay" data-video="CHu-xHqv1Qg" data-date="2024-08-09">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/CHu-xHqv1Qg/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">7:18</span>
-							</div>
-							<div class="card-top">
-								<h3>L'ARTE di OVER THE GARDEN WALL</h3>
-								<span class="mono tag">Video essay</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="PFqrkwvkjMM" data-date="2024-07-03">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/PFqrkwvkjMM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:49</span>
-							</div>
-							<div class="card-top">
-								<h3>Mi sono DIPLOMATA</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="vlog" data-video="rIolcIs-Myc" data-date="2024-04-02">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/rIolcIs-Myc/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:14</span>
-							</div>
-							<div class="card-top">
-								<h3>torto</h3>
-								<span class="mono tag">Vlog</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="vlog" data-video="ZkDvaBMiLBI" data-date="2023-10-11">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/ZkDvaBMiLBI/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:36</span>
-							</div>
-							<div class="card-top">
-								<h3>compro il CAPPELLINO di anna_bonvi</h3>
-								<span class="mono tag">Vlog</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="j6u4P7L2D60" data-date="2023-08-09">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/j6u4P7L2D60/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:59</span>
-							</div>
-							<div class="card-top">
-								<h3>sono stata in AMERICA | Frastoryelle</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="pt6lzfD6H-Y" data-date="2023-08-02">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/pt6lzfD6H-Y/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:47</span>
-							</div>
-							<div class="card-top">
-								<h3>BMDL #1 - best momentz delle live del mese per intenderci</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="animation" data-video="Om8rJQE27Hg" data-date="2023-07-19">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Om8rJQE27Hg/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:29</span>
-							</div>
-							<div class="card-top">
-								<h3>procrastinare</h3>
-								<span class="mono tag" data-it="Animazione">Animation</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="Gu7GGeu_Dyw" data-date="2023-06-21">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Gu7GGeu_Dyw/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:15</span>
-							</div>
-							<div class="card-top">
-								<h3>Hogwarts Legacy ma l'ho comprato solo per la grafica</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming subtitles" data-video="OTSWOUSbTK8" data-date="2023-06-08">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/OTSWOUSbTK8/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:09</span>
-							</div>
-							<div class="card-top">
-								<h3>Introduco la nostra droga | Zelda Tears of the Kingdom</h3>
-								<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming subtitles" data-video="Hvr2BFjYrxc" data-date="2023-02-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Hvr2BFjYrxc/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:29</span>
-							</div>
-							<div class="card-top">
-								<h3>Case, persone e silenzio</h3>
-								<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming subtitles" data-video="8xKc9Qp79jo" data-date="2022-12-31">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/8xKc9Qp79jo/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">11:22</span>
-							</div>
-							<div class="card-top">
-								<h3>BEST MOMENTS del canale [2022]</h3>
-								<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="DysOuoqApag" data-date="2022-09-25">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/DysOuoqApag/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:12</span>
-							</div>
-							<div class="card-top">
-								<h3>"Fray che texture usavi quando facevi finta di fare pvp?"</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="0S7rbGKIYLA" data-date="2022-09-14">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/0S7rbGKIYLA/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:40</span>
-							</div>
-							<div class="card-top">
-								<h3>Le nostre giornate ultimamente:</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="9fuNqYWHAS4" data-date="2022-08-28">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/9fuNqYWHAS4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:26</span>
-							</div>
-							<div class="card-top">
-								<h3>Si gioca per fare memini non per vincere, giusto? | Okfratm#6</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming subtitles" data-video="tsYX_Wz14ZM" data-date="2022-08-24">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/tsYX_Wz14ZM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:36</span>
-							</div>
-							<div class="card-top">
-								<h3>Cult of Fray</h3>
-								<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="vYXRSRlPw24" data-date="2022-08-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/vYXRSRlPw24/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:39</span>
-							</div>
-							<div class="card-top">
-								<h3>Fray e le stream fallite | Okfratm#5</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="u5-NVw5glt4" data-date="2022-08-13">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/u5-NVw5glt4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:44</span>
-							</div>
-							<div class="card-top">
-								<h3>Letteralmente un insieme di roba | OkFratm#4</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="eJHMLkEExs8" data-date="2022-08-06">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/eJHMLkEExs8/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:43</span>
-							</div>
-							<div class="card-top">
-								<h3>Tipo Kakegurui</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="poiCHRXevo8" data-date="2022-07-23">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/poiCHRXevo8/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:31</span>
-							</div>
-							<div class="card-top">
-								<h3>Burraco online ma siamo un sacco competitivi | Okfratm#2</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="e9HmDlu_tFE" data-date="2022-06-25">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/e9HmDlu_tFE/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:07</span>
-							</div>
-							<div class="card-top">
-								<h3>Ma se registrassi quello che succede durante la settimana? | Okfratm#1</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="j584JDgTu-4" data-date="2022-06-22">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/j584JDgTu-4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:44</span>
-							</div>
-							<div class="card-top">
-								<h3>Fray entra nel INGRANSMP per la prima volta be like</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="cd34LbnQi8k" data-date="2022-06-10">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/cd34LbnQi8k/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">1:35</span>
-							</div>
-							<div class="card-top">
-								<h3>Drago + worldedit</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming subtitles" data-video="XcBwcbWda6c" data-date="2022-05-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/XcBwcbWda6c/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:27</span>
-							</div>
-							<div class="card-top">
-								<h3>Abusare dei bug su switch sports</h3>
-								<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="Jl7IlxlE558" data-date="2022-04-29">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Jl7IlxlE558/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:09</span>
-							</div>
-							<div class="card-top">
-								<h3>Noranzatica mi targhetta su Mario Kart</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="Z9-teTnz7Xs" data-date="2022-04-22">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Z9-teTnz7Xs/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:45</span>
-							</div>
-							<div class="card-top">
-								<h3>mezza youtuber fa mezza bedwars in mezz'ora</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="is0SSJBl-w4" data-date="2022-03-31">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/is0SSJBl-w4/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:05</span>
-							</div>
-							<div class="card-top">
-								<h3>Horizon! Ma quello vecchio</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="64mJfTiHBKk" data-date="2022-01-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/64mJfTiHBKk/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:53</span>
-							</div>
-							<div class="card-top">
-								<h3>SPLIT with SonoCreper | mc bedwars</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="iwMvW65YnHY" data-date="2021-09-28">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/iwMvW65YnHY/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:11</span>
-							</div>
-							<div class="card-top">
-								<h3>Se muoio malissimo il video finisce | The legend of Zelda botw</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="zMcr6ep6iuM" data-date="2021-09-19">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/zMcr6ep6iuM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">2:19</span>
-							</div>
-							<div class="card-top">
-								<h3>usare Astronomia per vincere le skywars (di nuovo) | mc skywars</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="qgFG9ZvZ0R0" data-date="2021-08-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/qgFG9ZvZ0R0/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:46</span>
-							</div>
-							<div class="card-top">
-								<h3>LITTLE NIGHTMARES ma giocato male</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="rQZocHoShjo" data-date="2021-08-16">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/rQZocHoShjo/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">4:11</span>
-							</div>
-							<div class="card-top">
-								<h3>Ho creato una TEXTURE PACK per MINECRAFT</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="zEzDobehMNg" data-date="2021-08-09">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/zEzDobehMNg/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:32</span>
-							</div>
-							<div class="card-top">
-								<h3>no | Getting over it</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="4vj9UFfIJvM" data-date="2020-09-16">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/4vj9UFfIJvM/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">3:34</span>
-							</div>
-							<div class="card-top">
-								<h3>fare una BEDWARS con i blocchi completamente BIANCHI</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="0dKmYNB1-iY" data-date="2020-09-07">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/0dKmYNB1-iY/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">9:34</span>
-							</div>
-							<div class="card-top">
-								<h3>UNBOXING esplosivo di 30 tnt su minecraft</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="WS8x0j9ISWU" data-date="2020-07-20">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/WS8x0j9ISWU/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">5:10</span>
-							</div>
-							<div class="card-top">
-								<h3>SE GINO sclera male il video finisce.</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="llg2O_i72yI" data-date="2020-07-08">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/llg2O_i72yI/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">6:42</span>
-							</div>
-							<div class="card-top">
-								<h3>le 5 texture che utilizzo di più per il PVP in minecraft 1.8.9</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="gTYL19TYbHI" data-date="2020-07-06">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/gTYL19TYbHI/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">9:17</span>
-							</div>
-							<div class="card-top">
-								<h3>mi sa che devo fare più BEDWARS in solo</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="1qcho-FGzYk" data-date="2020-06-29">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/1qcho-FGzYk/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">7:14</span>
-							</div>
-							<div class="card-top">
-								<h3>fare scherzi brutti a GRIM in miniera</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<button class="card" data-category="gaming" data-video="SIabH5SOEtI" data-date="2020-06-08">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/SIabH5SOEtI/hqdefault.jpg" alt="" loading="lazy" />
-								<span class="mono time">6:53</span>
-							</div>
-							<div class="card-top">
-								<h3>rompere barriere di vetro e arare Fray nelle missile war!</h3>
-								<span class="mono tag">Gaming</span>
-							</div>
-						</button>
-
-						<!-- SHORTS: compaiono solo col filtro "Shorts". Per aggiungerne uno copia una card
-						     e cambia l'id (la parte dopo "/shorts/") -->
-						<button class="card short" data-category="shorts" data-video="gvQO0RKCtuE">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/gvQO0RKCtuE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/gvQO0RKCtuE/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>dimenticanza auricolari</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="soRlEMojF4o">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/soRlEMojF4o/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/soRlEMojF4o/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>tutotrial di cucina</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="PGu9mO-rg8Y">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/PGu9mO-rg8Y/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/PGu9mO-rg8Y/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>il metodo dell'assemblaggio</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="WBuiXXc5CEE">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/WBuiXXc5CEE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/WBuiXXc5CEE/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>cucinare è una perdita di tempo?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="RKo7WD8DuTw">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/RKo7WD8DuTw/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/RKo7WD8DuTw/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>non posso uscire di casa senza cuffie</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="w-qJGnWMrXs">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/w-qJGnWMrXs/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/w-qJGnWMrXs/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>dimenticarsi le cuffie a casa</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="fKqB2LvCb0c">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/fKqB2LvCb0c/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/fKqB2LvCb0c/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
+					<button class="card" data-category="animation" data-video="lCyuJ7S_0WY" data-date="2025-08-23">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/lCyuJ7S_0WY/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:16</span>
+						</div>
+						<div class="card-top">
 							<h3>INCREDIBILI avventure vivendo in un PAESE MINUSCOLO</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="_F3T_ht3xvk">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/_F3T_ht3xvk/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/_F3T_ht3xvk/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>perchè i nuovi COMMENTI sono INCREDIBILI</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="lsWlOPi-ipw">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/lsWlOPi-ipw/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/lsWlOPi-ipw/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>il mio PRIMO VIDEO</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="cPZ0eFWi9Nk">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/cPZ0eFWi9Nk/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/cPZ0eFWi9Nk/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="KxUiPDN_UdM" data-date="2025-08-09">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/KxUiPDN_UdM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:11</span>
+						</div>
+						<div class="card-top">
 							<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="EwJHMC7Z7Cs">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/EwJHMC7Z7Cs/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/EwJHMC7Z7Cs/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="URmCqbjlrf4">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/URmCqbjlrf4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/URmCqbjlrf4/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="wjY8Q1DR9FA">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/wjY8Q1DR9FA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/wjY8Q1DR9FA/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="4aJUnIZnEks">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/4aJUnIZnEks/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/4aJUnIZnEks/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="Ca05k8jrcOc">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Ca05k8jrcOc/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Ca05k8jrcOc/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="raqDrJ6y4S4">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/raqDrJ6y4S4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/raqDrJ6y4S4/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="H7HicbiT0U4">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/H7HicbiT0U4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/H7HicbiT0U4/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="Cabuv8hSGos">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Cabuv8hSGos/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Cabuv8hSGos/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="uKZkS64KoJA">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/uKZkS64KoJA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/uKZkS64KoJA/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="RpuD8eO5VXc">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/RpuD8eO5VXc/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/RpuD8eO5VXc/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="9xTe-xmPOJM">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/9xTe-xmPOJM/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/9xTe-xmPOJM/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>il mio PRIMO VIDEO</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="BrA6CJ7DjbE">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/BrA6CJ7DjbE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/BrA6CJ7DjbE/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="qCUuH4zLjyA" data-date="2025-08-02">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/qCUuH4zLjyA/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:37</span>
+						</div>
+						<div class="card-top">
+							<h3>la STORIA del mio PRIMO VIDEO</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="FH_udsbrl0g" data-date="2025-07-29">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/FH_udsbrl0g/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">10:28</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di SONY PICTURES ANIMATION</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="CzBg-v3ZCFk" data-date="2025-07-12">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/CzBg-v3ZCFk/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:50</span>
+						</div>
+						<div class="card-top">
+							<h3>SOPRAVVIVERE alla SCUOLA</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="6nVePzQinCQ" data-date="2025-06-23">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/6nVePzQinCQ/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">11:01</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di DRAGON TRAINER</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="x9by4Dwv1p4" data-date="2025-06-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/x9by4Dwv1p4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:09</span>
+						</div>
+						<div class="card-top">
+							<h3>SUONARE in un'ORCHESTRA</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="3RIg8wcJX2c" data-date="2025-05-24">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/3RIg8wcJX2c/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:19</span>
+						</div>
+						<div class="card-top">
+							<h3>Ho preso la PATENTE</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="ART62ERdShI" data-date="2025-04-25">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/ART62ERdShI/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:35</span>
+						</div>
+						<div class="card-top">
 							<h3>essere una PERSONA NOTTURNA</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="TOOVyWsnAIA">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/TOOVyWsnAIA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/TOOVyWsnAIA/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>must</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="f8_xDAi-jXo">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/f8_xDAi-jXo/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/f8_xDAi-jXo/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>lo stile de "I Mitchell contro le macchine"</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="Gc2vVKGu_S4">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/Gc2vVKGu_S4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Gc2vVKGu_S4/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>ODIO i sottotitoli</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="UrD8CSByyPQ">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/UrD8CSByyPQ/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/UrD8CSByyPQ/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>ti spiego il frame rate</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="rBlZpP6hw2k">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/rBlZpP6hw2k/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/rBlZpP6hw2k/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>SONY e imparare dai propri errori</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="15kNQLi3ycU">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/15kNQLi3ycU/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/15kNQLi3ycU/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>CONTRATTI di AMICIZIA?</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="XBhDsZBnF7s">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/XBhDsZBnF7s/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/XBhDsZBnF7s/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>La Prima Serie Animata Italiana su Prime Video RIVOLUZIONA la Stand-up Comedy!</h3>
-						</button>
-						<button class="card short" data-category="shorts" data-video="eOa295KRBoo">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/eOa295KRBoo/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/eOa295KRBoo/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-						</button>
-						<button class="card short" data-category="shorts" data-video="TPifg3VsVoA">
-							<div class="card-media">
-								<img src="https://i.ytimg.com/vi/TPifg3VsVoA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/TPifg3VsVoA/hqdefault.jpg'" alt="" loading="lazy" />
-							</div>
-							<h3>montaggio dell'ultimo video ep 1</h3>
-						</button>
-					</div>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
 
-					<!-- in basso a sinistra: il video al centro della pila -->
-					<div class="now" id="now">
-						<p class="mono now-count" id="now-count">01 / 81</p>
-						<h3 class="now-title" id="now-title"></h3>
-						<p class="mono now-meta" id="now-meta"></p>
-						<p class="mono now-hint" data-it="Scorri o trascina per cambiare canale · clicca per guardare">Scroll or drag to change channel · click to watch</p>
-					</div>
+					<button class="card" data-category="vlog" data-video="rvYpzNfSoi4" data-date="2025-04-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/rvYpzNfSoi4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:15</span>
+						</div>
+						<div class="card-top">
+							<h3>ho creato la mia stanza in miniatura</h3>
+							<span class="mono tag">Vlog</span>
+						</div>
+					</button>
 
-					<!-- a destra: i filtri, il numero piccolo è quanti video ci sono -->
-					<div class="filters" id="filters">
-						<button class="filter is-active" data-filter="all" data-it="Tutti">All</button>
-						<button class="filter" data-filter="animation" data-it="Animazione">Animation</button>
-						<button class="filter" data-filter="essay">Video essay</button>
-						<button class="filter" data-filter="vlog">Vlog</button>
-						<button class="filter" data-filter="subtitles" data-it="Sottotitoli">Subtitles</button>
-						<button class="filter" data-filter="gaming" data-it="Gaming (archivio storico)">Gaming (the archives)</button>
-						<button class="filter" data-filter="shorts">Shorts</button>
-					</div>
+					<button class="card" data-category="essay" data-video="PdQLUWLquw0" data-date="2025-03-21">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/PdQLUWLquw0/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:16</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di FLOW</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="eOHJYRurmUc" data-date="2025-03-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/eOHJYRurmUc/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:50</span>
+						</div>
+						<div class="card-top">
+							<h3>Le AMMISSIONI UNIVERSITARIE | Frastoryelle</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="DEGHg0CmWHk" data-date="2025-01-31">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/DEGHg0CmWHk/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:14</span>
+						</div>
+						<div class="card-top">
+							<h3>un MESE con IPAD</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="9FjCHHLFrmY" data-date="2025-01-24">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/9FjCHHLFrmY/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:36</span>
+						</div>
+						<div class="card-top">
+							<h3>PERCHÈ dovresti proprio GUARDARE LOOK BACK</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="EVW8mybq6fE" data-date="2025-01-17">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/EVW8mybq6fE/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">12:49</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di ARCANE</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="iSRODFHS_DQ" data-date="2024-12-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/iSRODFHS_DQ/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:40</span>
+						</div>
+						<div class="card-top">
+							<h3>CRESCERE con il proprio PERSONAGGIO</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="Q_0YYyKeIJA" data-date="2024-12-06">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Q_0YYyKeIJA/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:20</span>
+						</div>
+						<div class="card-top">
+							<h3>il PROBLEMA dello SPOTIFY WRAPPED</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="yRiGyNlf71M" data-date="2024-11-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/yRiGyNlf71M/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:21</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE de IL ROBOT SELVAGGIO</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="aH3GU19tQ9Q" data-date="2024-10-04">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/aH3GU19tQ9Q/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:43</span>
+						</div>
+						<div class="card-top">
+							<h3>La mia CASUALE ESPERIENZA su FIVERR</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="JEgT04MyWOA" data-date="2024-09-23">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/JEgT04MyWOA/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">6:40</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di EPIC MICKEY REBRUSHED</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="vlog" data-video="6pfZEcmH33o" data-date="2024-09-02">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/6pfZEcmH33o/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:12</span>
+						</div>
+						<div class="card-top">
+							<h3>DISEGNI casuali sul COMPUTER</h3>
+							<span class="mono tag">Vlog</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="essay" data-video="CHu-xHqv1Qg" data-date="2024-08-09">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/CHu-xHqv1Qg/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">7:18</span>
+						</div>
+						<div class="card-top">
+							<h3>L'ARTE di OVER THE GARDEN WALL</h3>
+							<span class="mono tag">Video essay</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="PFqrkwvkjMM" data-date="2024-07-03">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/PFqrkwvkjMM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:49</span>
+						</div>
+						<div class="card-top">
+							<h3>Mi sono DIPLOMATA</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="vlog" data-video="rIolcIs-Myc" data-date="2024-04-02">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/rIolcIs-Myc/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:14</span>
+						</div>
+						<div class="card-top">
+							<h3>torto</h3>
+							<span class="mono tag">Vlog</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="vlog" data-video="ZkDvaBMiLBI" data-date="2023-10-11">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/ZkDvaBMiLBI/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:36</span>
+						</div>
+						<div class="card-top">
+							<h3>compro il CAPPELLINO di anna_bonvi</h3>
+							<span class="mono tag">Vlog</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="j6u4P7L2D60" data-date="2023-08-09">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/j6u4P7L2D60/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:59</span>
+						</div>
+						<div class="card-top">
+							<h3>sono stata in AMERICA | Frastoryelle</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="pt6lzfD6H-Y" data-date="2023-08-02">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/pt6lzfD6H-Y/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:47</span>
+						</div>
+						<div class="card-top">
+							<h3>BMDL #1 - best momentz delle live del mese per intenderci</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="animation" data-video="Om8rJQE27Hg" data-date="2023-07-19">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Om8rJQE27Hg/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:29</span>
+						</div>
+						<div class="card-top">
+							<h3>procrastinare</h3>
+							<span class="mono tag" data-it="Animazione">Animation</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="Gu7GGeu_Dyw" data-date="2023-06-21">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Gu7GGeu_Dyw/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:15</span>
+						</div>
+						<div class="card-top">
+							<h3>Hogwarts Legacy ma l'ho comprato solo per la grafica</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming subtitles" data-video="OTSWOUSbTK8" data-date="2023-06-08">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/OTSWOUSbTK8/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:09</span>
+						</div>
+						<div class="card-top">
+							<h3>Introduco la nostra droga | Zelda Tears of the Kingdom</h3>
+							<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming subtitles" data-video="Hvr2BFjYrxc" data-date="2023-02-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Hvr2BFjYrxc/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:29</span>
+						</div>
+						<div class="card-top">
+							<h3>Case, persone e silenzio</h3>
+							<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming subtitles" data-video="8xKc9Qp79jo" data-date="2022-12-31">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/8xKc9Qp79jo/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">11:22</span>
+						</div>
+						<div class="card-top">
+							<h3>BEST MOMENTS del canale [2022]</h3>
+							<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="DysOuoqApag" data-date="2022-09-25">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/DysOuoqApag/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:12</span>
+						</div>
+						<div class="card-top">
+							<h3>"Fray che texture usavi quando facevi finta di fare pvp?"</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="0S7rbGKIYLA" data-date="2022-09-14">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/0S7rbGKIYLA/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:40</span>
+						</div>
+						<div class="card-top">
+							<h3>Le nostre giornate ultimamente:</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="9fuNqYWHAS4" data-date="2022-08-28">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/9fuNqYWHAS4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:26</span>
+						</div>
+						<div class="card-top">
+							<h3>Si gioca per fare memini non per vincere, giusto? | Okfratm#6</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming subtitles" data-video="tsYX_Wz14ZM" data-date="2022-08-24">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/tsYX_Wz14ZM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:36</span>
+						</div>
+						<div class="card-top">
+							<h3>Cult of Fray</h3>
+							<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="vYXRSRlPw24" data-date="2022-08-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/vYXRSRlPw24/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:39</span>
+						</div>
+						<div class="card-top">
+							<h3>Fray e le stream fallite | Okfratm#5</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="u5-NVw5glt4" data-date="2022-08-13">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/u5-NVw5glt4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:44</span>
+						</div>
+						<div class="card-top">
+							<h3>Letteralmente un insieme di roba | OkFratm#4</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="eJHMLkEExs8" data-date="2022-08-06">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/eJHMLkEExs8/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:43</span>
+						</div>
+						<div class="card-top">
+							<h3>Tipo Kakegurui</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="poiCHRXevo8" data-date="2022-07-23">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/poiCHRXevo8/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:31</span>
+						</div>
+						<div class="card-top">
+							<h3>Burraco online ma siamo un sacco competitivi | Okfratm#2</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="e9HmDlu_tFE" data-date="2022-06-25">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/e9HmDlu_tFE/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:07</span>
+						</div>
+						<div class="card-top">
+							<h3>Ma se registrassi quello che succede durante la settimana? | Okfratm#1</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="j584JDgTu-4" data-date="2022-06-22">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/j584JDgTu-4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:44</span>
+						</div>
+						<div class="card-top">
+							<h3>Fray entra nel INGRANSMP per la prima volta be like</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="cd34LbnQi8k" data-date="2022-06-10">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/cd34LbnQi8k/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">1:35</span>
+						</div>
+						<div class="card-top">
+							<h3>Drago + worldedit</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming subtitles" data-video="XcBwcbWda6c" data-date="2022-05-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/XcBwcbWda6c/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:27</span>
+						</div>
+						<div class="card-top">
+							<h3>Abusare dei bug su switch sports</h3>
+							<span class="mono tag" data-it="Gaming + sottotitoli">Gaming + subtitles</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="Jl7IlxlE558" data-date="2022-04-29">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Jl7IlxlE558/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:09</span>
+						</div>
+						<div class="card-top">
+							<h3>Noranzatica mi targhetta su Mario Kart</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="Z9-teTnz7Xs" data-date="2022-04-22">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Z9-teTnz7Xs/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:45</span>
+						</div>
+						<div class="card-top">
+							<h3>mezza youtuber fa mezza bedwars in mezz'ora</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="is0SSJBl-w4" data-date="2022-03-31">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/is0SSJBl-w4/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:05</span>
+						</div>
+						<div class="card-top">
+							<h3>Horizon! Ma quello vecchio</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="64mJfTiHBKk" data-date="2022-01-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/64mJfTiHBKk/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:53</span>
+						</div>
+						<div class="card-top">
+							<h3>SPLIT with SonoCreper | mc bedwars</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="iwMvW65YnHY" data-date="2021-09-28">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/iwMvW65YnHY/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:11</span>
+						</div>
+						<div class="card-top">
+							<h3>Se muoio malissimo il video finisce | The legend of Zelda botw</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="zMcr6ep6iuM" data-date="2021-09-19">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/zMcr6ep6iuM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">2:19</span>
+						</div>
+						<div class="card-top">
+							<h3>usare Astronomia per vincere le skywars (di nuovo) | mc skywars</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="qgFG9ZvZ0R0" data-date="2021-08-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/qgFG9ZvZ0R0/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:46</span>
+						</div>
+						<div class="card-top">
+							<h3>LITTLE NIGHTMARES ma giocato male</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="rQZocHoShjo" data-date="2021-08-16">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/rQZocHoShjo/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">4:11</span>
+						</div>
+						<div class="card-top">
+							<h3>Ho creato una TEXTURE PACK per MINECRAFT</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="zEzDobehMNg" data-date="2021-08-09">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/zEzDobehMNg/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:32</span>
+						</div>
+						<div class="card-top">
+							<h3>no | Getting over it</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="4vj9UFfIJvM" data-date="2020-09-16">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/4vj9UFfIJvM/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">3:34</span>
+						</div>
+						<div class="card-top">
+							<h3>fare una BEDWARS con i blocchi completamente BIANCHI</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="0dKmYNB1-iY" data-date="2020-09-07">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/0dKmYNB1-iY/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">9:34</span>
+						</div>
+						<div class="card-top">
+							<h3>UNBOXING esplosivo di 30 tnt su minecraft</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="WS8x0j9ISWU" data-date="2020-07-20">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/WS8x0j9ISWU/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">5:10</span>
+						</div>
+						<div class="card-top">
+							<h3>SE GINO sclera male il video finisce.</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="llg2O_i72yI" data-date="2020-07-08">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/llg2O_i72yI/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">6:42</span>
+						</div>
+						<div class="card-top">
+							<h3>le 5 texture che utilizzo di più per il PVP in minecraft 1.8.9</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="gTYL19TYbHI" data-date="2020-07-06">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/gTYL19TYbHI/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">9:17</span>
+						</div>
+						<div class="card-top">
+							<h3>mi sa che devo fare più BEDWARS in solo</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="1qcho-FGzYk" data-date="2020-06-29">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/1qcho-FGzYk/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">7:14</span>
+						</div>
+						<div class="card-top">
+							<h3>fare scherzi brutti a GRIM in miniera</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<button class="card" data-category="gaming" data-video="SIabH5SOEtI" data-date="2020-06-08">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/SIabH5SOEtI/hqdefault.jpg" alt="" loading="lazy" />
+							<span class="mono time">6:53</span>
+						</div>
+						<div class="card-top">
+							<h3>rompere barriere di vetro e arare Fray nelle missile war!</h3>
+							<span class="mono tag">Gaming</span>
+						</div>
+					</button>
+
+					<!-- SHORTS: compaiono solo col filtro "Shorts". Per aggiungerne uno copia una card
+					     e cambia l'id (la parte dopo "/shorts/") -->
+					<button class="card short" data-category="shorts" data-video="gvQO0RKCtuE">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/gvQO0RKCtuE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/gvQO0RKCtuE/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>dimenticanza auricolari</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="soRlEMojF4o">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/soRlEMojF4o/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/soRlEMojF4o/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>tutotrial di cucina</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="PGu9mO-rg8Y">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/PGu9mO-rg8Y/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/PGu9mO-rg8Y/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>il metodo dell'assemblaggio</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="WBuiXXc5CEE">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/WBuiXXc5CEE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/WBuiXXc5CEE/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>cucinare è una perdita di tempo?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="RKo7WD8DuTw">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/RKo7WD8DuTw/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/RKo7WD8DuTw/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>non posso uscire di casa senza cuffie</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="w-qJGnWMrXs">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/w-qJGnWMrXs/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/w-qJGnWMrXs/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>dimenticarsi le cuffie a casa</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="fKqB2LvCb0c">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/fKqB2LvCb0c/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/fKqB2LvCb0c/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>INCREDIBILI avventure vivendo in un PAESE MINUSCOLO</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="_F3T_ht3xvk">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/_F3T_ht3xvk/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/_F3T_ht3xvk/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>perchè i nuovi COMMENTI sono INCREDIBILI</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="lsWlOPi-ipw">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/lsWlOPi-ipw/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/lsWlOPi-ipw/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>il mio PRIMO VIDEO</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="cPZ0eFWi9Nk">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/cPZ0eFWi9Nk/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/cPZ0eFWi9Nk/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="EwJHMC7Z7Cs">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/EwJHMC7Z7Cs/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/EwJHMC7Z7Cs/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="URmCqbjlrf4">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/URmCqbjlrf4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/URmCqbjlrf4/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="wjY8Q1DR9FA">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/wjY8Q1DR9FA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/wjY8Q1DR9FA/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="4aJUnIZnEks">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/4aJUnIZnEks/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/4aJUnIZnEks/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>COSA succede se provo a VENDERE TUTTO quello che non uso più?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="Ca05k8jrcOc">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Ca05k8jrcOc/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Ca05k8jrcOc/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="raqDrJ6y4S4">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/raqDrJ6y4S4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/raqDrJ6y4S4/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="H7HicbiT0U4">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/H7HicbiT0U4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/H7HicbiT0U4/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="Cabuv8hSGos">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Cabuv8hSGos/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Cabuv8hSGos/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="uKZkS64KoJA">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/uKZkS64KoJA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/uKZkS64KoJA/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="RpuD8eO5VXc">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/RpuD8eO5VXc/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/RpuD8eO5VXc/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="9xTe-xmPOJM">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/9xTe-xmPOJM/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/9xTe-xmPOJM/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>il mio PRIMO VIDEO</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="BrA6CJ7DjbE">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/BrA6CJ7DjbE/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/BrA6CJ7DjbE/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>essere una PERSONA NOTTURNA</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="TOOVyWsnAIA">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/TOOVyWsnAIA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/TOOVyWsnAIA/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>must</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="f8_xDAi-jXo">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/f8_xDAi-jXo/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/f8_xDAi-jXo/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>lo stile de "I Mitchell contro le macchine"</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="Gc2vVKGu_S4">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/Gc2vVKGu_S4/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/Gc2vVKGu_S4/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>ODIO i sottotitoli</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="UrD8CSByyPQ">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/UrD8CSByyPQ/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/UrD8CSByyPQ/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>ti spiego il frame rate</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="rBlZpP6hw2k">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/rBlZpP6hw2k/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/rBlZpP6hw2k/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>SONY e imparare dai propri errori</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="15kNQLi3ycU">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/15kNQLi3ycU/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/15kNQLi3ycU/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>CONTRATTI di AMICIZIA?</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="XBhDsZBnF7s">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/XBhDsZBnF7s/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/XBhDsZBnF7s/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>La Prima Serie Animata Italiana su Prime Video RIVOLUZIONA la Stand-up Comedy!</h3>
+					</button>
+					<button class="card short" data-category="shorts" data-video="eOa295KRBoo">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/eOa295KRBoo/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/eOa295KRBoo/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+					</button>
+					<button class="card short" data-category="shorts" data-video="TPifg3VsVoA">
+						<div class="card-media">
+							<img src="https://i.ytimg.com/vi/TPifg3VsVoA/oardefault.jpg" onerror="this.src='https://i.ytimg.com/vi/TPifg3VsVoA/hqdefault.jpg'" alt="" loading="lazy" />
+						</div>
+						<h3>montaggio dell'ultimo video ep 1</h3>
+					</button>
 				</div>
 			</section>
 

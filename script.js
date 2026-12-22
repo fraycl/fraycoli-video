@@ -13,12 +13,8 @@ const renderPhoto = document.getElementById("render-photo");
 
 const languageButtons = document.querySelectorAll(".lang-btn");
 const filterButtons = document.querySelectorAll(".filter");
-const work = document.getElementById("work");
-const scene = document.getElementById("scene");
-const stackCards = document.querySelectorAll(".stack .card");
-const nowCount = document.getElementById("now-count");
-const nowTitle = document.getElementById("now-title");
-const nowMeta = document.getElementById("now-meta");
+const grid = document.getElementById("grid");
+const videoCards = document.querySelectorAll(".grid .card");
 const translatableTexts = document.querySelectorAll("[data-it]");
 const heroVideo = document.getElementById("hero-video");
 
@@ -92,137 +88,6 @@ for (const button of languageButtons) {
 }
 
 
-// ---------- la pila 3D ----------
-
-// quanto si scorre per passare da un video al successivo (in pixel)
-const scrollStep = 90;
-
-// i video che si vedono adesso (cambiano coi filtri)
-let shownCards = [];
-let activeIndex = 0;
-
-// sistema ogni card: quella al centro grande e dritta, le altre girate ai lati
-function layoutStack() {
-  const total = shownCards.length;
-  if (total === 0) {
-    return;
-  }
-
-  // quanto sei andato avanti nella sezione, da 0 alla fine
-  const progress = (scrollY - work.offsetTop) / scrollStep;
-  const position = Math.min(Math.max(progress, 0), total - 1);
-  // la larghezza del video al centro, per sapere quanto spostare le altre
-  const mainWidth = Math.min(innerWidth * 0.58, 860);
-
-  for (let i = 0; i < total; i++) {
-    const card = shownCards[i];
-    const distance = i - position;
-    const far = Math.abs(distance);
-
-    // quelle troppo lontane non si vedono
-    card.style.visibility = far > 7 ? "hidden" : "visible";
-
-    // tra -1 e 1: quanto la card è "uscita" dal centro
-    const side = Math.max(-1, Math.min(1, distance));
-    const extra = Math.max(far - 1, 0) * Math.sign(distance);
-
-    const x = side * (mainWidth * 0.62) + extra * 70;
-    const z = -Math.abs(side) * 320 - Math.max(far - 1, 0) * 40;
-    const turn = -side * 62;
-
-    card.style.transform = "translate(-50%, -50%) translate3d(" + x + "px, 0, " + z + "px) rotateY(" + turn + "deg)";
-    // quella al centro sta sopra le altre
-    card.style.zIndex = 100 - Math.round(far * 10);
-  }
-
-  // il video al centro
-  const current = Math.round(position);
-  if (current !== activeIndex) {
-    for (const card of stackCards) {
-      card.classList.remove("is-active");
-    }
-    activeIndex = current;
-    showCurrent();
-  }
-}
-
-// scrive titolo, tipo e durata del video al centro
-function showCurrent() {
-  const card = shownCards[activeIndex];
-  card.classList.add("is-active");
-
-
-  const title = card.querySelector("h3");
-  const tag = card.querySelector(".tag");
-  const time = card.querySelector(".time");
-
-  nowCount.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(shownCards.length).padStart(2, "0");
-  nowTitle.textContent = title ? title.textContent : "Short";
-  nowMeta.textContent = (tag ? tag.textContent : "Short") + (time ? " · " + time.textContent : "");
-}
-
-// la sezione è alta quanto serve per scorrere tutti i video
-function setStackHeight() {
-  work.style.height = (shownCards.length - 1) * scrollStep + innerHeight + "px";
-}
-
-// va al video numero index scorrendo la pagina
-function goToCard(index) {
-  scrollTo({ top: work.offsetTop + index * scrollStep, behavior: "smooth" });
-}
-
-// trascinando col mouse (o col dito) la pila scorre
-let dragStart = null;
-let dragMoved = false;
-
-scene.addEventListener("pointerdown", (event) => {
-  dragStart = event.clientX;
-  dragMoved = false;
-});
-
-window.addEventListener("pointermove", (event) => {
-  if (dragStart === null) {
-    return;
-  }
-  const delta = event.clientX - dragStart;
-  if (Math.abs(delta) > 3) {
-    dragMoved = true;
-    scene.classList.add("is-dragging");
-    // trascini verso destra = vai avanti
-    scrollBy({ top: delta * 1.5, behavior: "instant" });
-    dragStart = event.clientX;
-  }
-});
-
-window.addEventListener("pointerup", () => {
-  dragStart = null;
-  scene.classList.remove("is-dragging");
-});
-
-// con le frecce della tastiera
-document.addEventListener("keydown", (event) => {
-  if (player.classList.contains("is-open")) {
-    return;
-  }
-  const inStack = scrollY >= work.offsetTop - 10 && scrollY <= work.offsetTop + work.offsetHeight - innerHeight;
-  if (!inStack) {
-    return;
-  }
-  if (event.key === "ArrowRight" && activeIndex < shownCards.length - 1) {
-    goToCard(activeIndex + 1);
-  }
-  if (event.key === "ArrowLeft" && activeIndex > 0) {
-    goToCard(activeIndex - 1);
-  }
-});
-
-window.addEventListener("scroll", layoutStack);
-window.addEventListener("resize", () => {
-  setStackHeight();
-  layoutStack();
-});
-
-
 // ---------- filtri ----------
 
 // mostra solo i video della tipologia scelta. In "Tutti" ci sono tutti tranne gli shorts
@@ -231,8 +96,11 @@ function filterVideos(filter) {
     button.classList.toggle("is-active", button.dataset.filter === filter);
   }
 
-  shownCards = [];
-  for (const card of stackCards) {
+  // con gli shorts la griglia diventa di video verticali
+  grid.classList.toggle("is-shorts", filter === "shorts");
+
+  let first = true;
+  for (const card of videoCards) {
     // un video può avere più categorie, separate da uno spazio
     const categories = card.dataset.category.split(" ");
     let show = categories.includes(filter);
@@ -240,16 +108,13 @@ function filterVideos(filter) {
       show = !categories.includes("shorts");
     }
     card.hidden = !show;
+
+    // il primo video che si vede (il più recente) è grande, tranne negli shorts
+    card.classList.toggle("is-big", show && first && filter !== "shorts");
     if (show) {
-      shownCards.push(card);
+      first = false;
     }
   }
-
-  activeIndex = -1;
-  setStackHeight();
-  // riparto dal primo video della categoria
-  scrollTo({ top: work.offsetTop, behavior: "instant" });
-  layoutStack();
 }
 
 for (const button of filterButtons) {
@@ -280,21 +145,12 @@ function closeVideo() {
   playerBox.replaceChildren();
 }
 
-// clic sulla card al centro = parte il video; su un'altra = la porta al centro
-stackCards.forEach((card) => {
+// clic su una miniatura = il video si apre grande
+for (const card of videoCards) {
   card.addEventListener("click", () => {
-    // se stavi trascinando non è un clic
-    if (dragMoved) {
-      return;
-    }
-    const index = shownCards.indexOf(card);
-    if (index === activeIndex) {
-      openVideo(card.dataset.video, card.classList.contains("short"));
-    } else {
-      goToCard(index);
-    }
+    openVideo(card.dataset.video, card.classList.contains("short"));
   });
-});
+}
 
 playerClose.addEventListener("click", closeVideo);
 
@@ -430,6 +286,13 @@ function startHero() {
 
   // finché il video non parte si vede la miniatura
   heroVideo.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg)";
+
+  // sul telefono YouTube spesso non fa partire i video da soli:
+  // lì resta la miniatura, che si muove piano (vedi .hero-video.is-still nel css)
+  if (matchMedia("(hover: none)").matches) {
+    heroVideo.classList.add("is-still");
+    return;
+  }
 
   const iframe = document.createElement("iframe");
   iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=0&rel=0&playsinline=1&start=20";
