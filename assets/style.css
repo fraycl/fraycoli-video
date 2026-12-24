@@ -864,6 +864,429 @@ html.hero-light .hero::after {
   }
 }
 
+/* ---------- il sito nuovo: io, i clienti, i miei video ---------- */
+
+/* l'header ora è sempre bianco con il testo nero */
+.header {
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border-color: var(--color-line);
+}
+
+/* CIAO: 4 colonne, stile olandese: la foto a sinistra, tutto il resto accanto */
+.hello {
+  /* grandezza della frase grande, serve anche per allineare la colonna di destra */
+  --title-size: clamp(28px, 3.2vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 40px;
+  align-items: start;
+  padding: 130px var(--padding) 64px;
+  /* la griglia di puntini dello sfondo, come nel portfolio */
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* la foto nella prima colonna: parte con la frase e finisce con il testo di chi sono.
+   è tagliata solo ai lati, la faccia resta intera */
+.hello-photo {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.hello-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s var(--ease);
+}
+
+/* passandoci sopra la foto si ingrandisce un poco */
+.hello-photo:hover img {
+  transform: scale(1.04);
+}
+
+/* colonne 2-4: la frase nelle colonne 2-3, "hai un video da montare?" nella 4, in alto */
+.hello-main {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+
+.hello-title {
+  grid-column: span 2;
+}
+
+/* la frase, chi sono e programmi un po' staccati dalla foto e più al centro */
+.hello-title,
+.hello-shift {
+  margin-left: 32px;
+}
+
+/* la colonna 4 ha 3 righe alte come le righe della frase:
+   "hai un video" sta su "ciao, sono fray", il bottone su "monto i video", "disponibile" su "e anche quelli degli altri" */
+.hello-main .hello-cta {
+  display: grid;
+  grid-template-rows: repeat(3, calc(var(--title-size) * 1.02));
+  align-items: center;
+  justify-items: start;
+  gap: 0;
+}
+
+.hello-main .hello-cta .button {
+  padding: 8px 18px;
+  font-size: 15px;
+}
+
+.hello-title {
+  font-size: var(--title-size);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hello-sub {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* contatti, programmi, scrivimi: partono tutti dalla stessa riga */
+.hello-col {
+  font-size: 15px;
+  line-height: 1.45;
+  /* niente parole da sole sull'ultima riga */
+  text-wrap: pretty;
+}
+
+/* chi sono a bandiera: gli a capo sono messi a mano (riga lunga, riga corta), le righe non vanno a capo da sole */
+.hello-about {
+  white-space: nowrap;
+  /* un filo più piccolo, così le righe stanno tutte e la bandiera è leggera */
+  font-size: 14.5px;
+}
+
+@media (max-width: 1279px) {
+  .hello-about {
+    white-space: normal;
+  }
+  .hello-about br {
+    display: none;
+  }
+}
+
+/* i titoletti: tutti uguali */
+.hello-label {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hello-list a:hover {
+  color: var(--color-accent);
+}
+
+/* hai un video da montare + bottone + disponibile, uno sotto l'altro */
+.hello-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hello-ask {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hello-cta .button {
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+.hello-cta .status {
+  font-size: 14px;
+}
+
+/* i bottoni tondi */
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  font-size: 14px;
+  transition: transform 0.3s var(--ease);
+}
+
+.button-main {
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* passandoci sopra il bottone si allarga un poco, senza ruotare */
+.button:hover {
+  transform: scale(1.05);
+}
+
+/* titolo delle sezioni con la nota ironica accanto */
+.section-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.section-note {
+  color: var(--color-text-soft);
+}
+
+/* MONTATI PER ALTRI */
+.clients {
+  padding: 56px var(--padding);
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: 60px;
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 20px;
+}
+
+/* l'etichetta verde col nome del cliente */
+.client-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+/* i lavori per Cross Studio: niente miniatura, un riquadro con l'identità dello studio
+   (nero, giallo del logo, Helvetica Neue come nelle storie che ho fatto) */
+.insta-media {
+  display: grid;
+  place-items: center;
+  background-color: #000000;
+  transition: background-color 0.3s;
+}
+
+.insta-title {
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #f6c200;
+  transition: transform 0.4s var(--ease);
+}
+
+.card.insta:hover .insta-title {
+  transform: scale(1.06);
+}
+
+/* qui niente triangolo play: si apre Instagram */
+.card.insta .card-media::after {
+  content: none;
+}
+
+/* I MIEI VIDEO */
+.work {
+  padding: 56px var(--padding) 96px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* le categorie sono bottoni veri, tondi */
+.filters {
+  gap: 8px;
+  padding: 0;
+  margin-bottom: 32px;
+}
+
+.filter {
+  padding: 7px 16px;
+  font-size: 14px;
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.filter:hover {
+  border-color: var(--color-text);
+}
+
+/* la linea e la scritta che separano preferiti/tutti dai generi */
+.filters-divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 8px;
+  background-color: var(--color-text);
+}
+
+.filters-label {
+  color: var(--color-text-soft);
+}
+
+.filter.is-active {
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* info: programmi e contatti */
+.info {
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  border-top: 1px solid var(--color-line);
+}
+
+/* IL PERSONAGGINO in basso a destra: si dondola piano */
+.mascot {
+  position: fixed;
+  right: 20px;
+  bottom: 0;
+  z-index: 8;
+  width: clamp(70px, 8vw, 110px);
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.mascot[hidden] {
+  display: none;
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* il fumetto sopra il personaggino */
+.mascot-bubble {
+  position: absolute;
+  right: 60%;
+  bottom: 95%;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  text-align: left;
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.mascot-bubble.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* sul telefono: tutto in una colonna */
+@media (max-width: 700px) {
+  .hello {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 110px;
+  }
+  .hello-photo {
+    grid-row: auto;
+    width: 50%;
+    aspect-ratio: 1 / 1;
+  }
+  .hello-main {
+    grid-column: auto;
+    display: block;
+  }
+  .hello-title,
+  .hello-shift {
+    margin-left: 0;
+  }
+  .hello-main .hello-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .hello-about {
+    padding-right: 0;
+  }
+  /* sul telefono la linea diventa un a capo */
+  .filters-divider {
+    flex-basis: 100%;
+    height: 0;
+    margin: 4px 0;
+  }
+  .clients-grid,
+  .info {
+    grid-template-columns: 1fr;
+  }
+  .mascot {
+    width: 64px;
+    right: 8px;
+  }
+}
+
+/* su tablet: 2 colonne */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hello {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hello-photo {
+    grid-row: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .hello-main {
+    grid-column: 2;
+    display: block;
+  }
+  .hello-title,
+  .hello-shift {
+    margin-left: 0;
+  }
+  .hello-main .hello-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .hello-about {
+    padding-right: 0;
+  }
+  .clients-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* chi ha attivato "riduci movimento" non vede animazioni */
 @media (prefers-reduced-motion: reduce) {
   * {
