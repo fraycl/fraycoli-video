@@ -14,34 +14,11 @@ const renderPhoto = document.getElementById("render-photo");
 const languageButtons = document.querySelectorAll(".lang-btn");
 const filterButtons = document.querySelectorAll(".filter");
 const grid = document.getElementById("grid");
-const videoCards = document.querySelectorAll(".grid .card");
+const videoCards = document.querySelectorAll("#grid .card");
+const allCards = document.querySelectorAll("button.card");
 const translatableTexts = document.querySelectorAll("[data-it]");
-const heroVideo = document.getElementById("hero-video");
 
-const header = document.getElementById("header");
 
-// i video che possono partire nel video grande: solo animazioni, ne sceglie uno a caso.
-// id = l'id di YouTube, light = true se il video è chiaro (allora header e testo diventano neri)
-const heroVideos = [
-  // animazione
-  { id: "tVa90_mTikE", light: true },
-  { id: "_RszATNE2ig", light: true },
-  { id: "lCyuJ7S_0WY", light: true },
-  { id: "KxUiPDN_UdM", light: true },
-  { id: "qCUuH4zLjyA", light: true },
-  { id: "CzBg-v3ZCFk", light: true },
-  { id: "x9by4Dwv1p4", light: true },
-  { id: "3RIg8wcJX2c", light: true },
-  { id: "ART62ERdShI", light: true },
-  { id: "eOHJYRurmUc", light: true },
-  { id: "iSRODFHS_DQ", light: true },
-  { id: "Q_0YYyKeIJA", light: true },
-  { id: "aH3GU19tQ9Q", light: true },
-  { id: "PFqrkwvkjMM", light: true },
-  { id: "j6u4P7L2D60", light: true },
-  { id: "Om8rJQE27Hg", light: true },
-  { id: "DEGHg0CmWHk", light: true },
-];
 
 // il titolo della scheda che cambia, come nel portfolio
 const originalTitle = document.title;
@@ -146,7 +123,7 @@ function closeVideo() {
 }
 
 // clic su una miniatura = il video si apre grande
-for (const card of videoCards) {
+for (const card of allCards) {
   card.addEventListener("click", () => {
     openVideo(card.dataset.video, card.classList.contains("short"));
   });
@@ -208,7 +185,7 @@ function fakeRender() {
         render.classList.add("is-done");
       }, 500);
     }
-  }, 80);
+  }, 45);
 }
 
 // clic sulla schermata di export = la salti
@@ -272,44 +249,6 @@ document.addEventListener("keydown", (event) => {
     showMessage("Saved ✓ (good habit)", "Salvato ✓ (brava/o)");
   }
 });
-
-
-// ---------- video grande ----------
-
-// sceglie un video a caso e lo fa partire muto, in loop, senza controlli
-function startHero() {
-  const video = heroVideos[Math.floor(Math.random() * heroVideos.length)];
-  const id = video.id;
-
-  // video chiaro = testo nero, video scuro = testo bianco
-  html.classList.toggle("hero-light", video.light);
-
-  // finché il video non parte si vede la miniatura
-  heroVideo.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg)";
-
-  // sul telefono YouTube spesso non fa partire i video da soli:
-  // lì resta la miniatura, che si muove piano (vedi .hero-video.is-still nel css)
-  if (matchMedia("(hover: none)").matches) {
-    heroVideo.classList.add("is-still");
-    return;
-  }
-
-  const iframe = document.createElement("iframe");
-  iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&loop=1&playlist=" + id + "&controls=0&rel=0&playsinline=1&start=20";
-  iframe.allow = "autoplay";
-  iframe.tabIndex = -1;
-  heroVideo.appendChild(iframe);
-}
-
-// scorrendo, il video diventa sfocato; quando arrivano i video l'header diventa bianco
-function blurHero() {
-  const amount = Math.min(scrollY / innerHeight, 1);
-  heroVideo.style.filter = "blur(" + amount * 16 + "px) brightness(" + (1 - amount * 0.4) + ")";
-
-  header.classList.toggle("is-solid", scrollY > innerHeight - header.offsetHeight);
-}
-
-window.addEventListener("scroll", blurHero);
 
 
 // ---------- tema e orologio ----------
@@ -376,9 +315,10 @@ setLanguage(savedLanguage);
 
 updateNight();
 updateClock();
-startHero();
-blurHero();
-filterVideos("all");
+// si parte dai video preferiti
+filterVideos("best");
+
+
 scrollTo({ top: 0, behavior: "instant" });
 setInterval(updateClock, 30000);
 
